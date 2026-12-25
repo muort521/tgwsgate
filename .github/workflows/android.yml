@@ -1,16 +1,27 @@
 name: Android CI
 
 on:
-  # 只在推送 v* 标签时构建并发布到 LSPosed 模块仓库；普通分支推送、PR 不触发
+  # 推送 v* 标签时构建并发布到源码仓库与 LSPosed 模块仓库；
+  # 也可在 Actions 页面手动触发（publish=true 发布，false 仅构建并上传 artifact）。
   push:
     tags: [ 'v*' ]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: '是否发布 Release（true = 源码仓库 + LSPosed 模块仓库，false = 仅构建）'
+        type: choice
+        required: true
+        default: 'true'
+        options:
+          - 'true'
+          - 'false'
 
 concurrency:
   group: android-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -92,16 +103,29 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      # 推 v<versionName> 标签时，在 LSPosed 模块仓库创建 Release：
+      # 发布条件：推 v* 标签，或手动触发且 publish=true；必须已配置签名 Secrets。
+      - name: Publish to source repo
+        if: ${{ (startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && github.event.inputs.publish == 'true')) && env.KEYSTORE_B64 != '' }}
+        uses: softprops/action-gh-release@v3
+        with:
+          token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          tag_name: v${{ steps.ver.outputs.name }}
+          name: ${{ steps.ver.outputs.name }}
+          body: ${{ github.event.head_commit.message || format('Release {0}', steps.ver.outputs.name) }}
+          files: dist/*.apk
+          fail_on_unmatched_files: true
+
+      # 在 LSPosed 模块仓库创建 Release：
       #   Tag = <versionCode>-<versionName>，Title = <versionName>，资产 = <package>-<versionName>.apk
       - name: Publish to LSPosed module repo
-        if: startsWith(github.ref, 'refs/tags/v') && env.KEYSTORE_B64 != '' && env.LSPOSED_TOKEN != ''
+        if: ${{ (startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && github.event.inputs.publish == 'true')) && env.KEYSTORE_B64 != '' && env.LSPOSED_TOKEN != '' }}
         uses: softprops/action-gh-release@v3
         with:
           token: ${{ secrets.LSPOSED_REPO_TOKEN }}
           repository: Xposed-Modules-Repo/io.github.muort521.tgwsgate
           tag_name: ${{ steps.ver.outputs.code }}-${{ steps.ver.outputs.name }}
           name: ${{ steps.ver.outputs.name }}
-          body: ${{ github.event.head_commit.message }}
+          body: ${{ github.event.head_commit.message || format('Release {0}', steps.ver.outputs.name) }}
           files: dist/*.apk
           fail_on_unmatched_files: true
