@@ -41,12 +41,13 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      # android-37 平台要求 cmdline-tools >= 22.0（Platform.MinToolsRev=22），
-      # setup-android@v3 自带的 16.0 无法安装该平台，必须用 v4。
+      # Android SDK 仓库已改为带小版本号的平台包名：只存在 platforms;android-37.0，
+      # 不存在 platforms;android-37（sdkmanager 会报 Failed to find package）；
+      # 同时 android-37 平台要求 cmdline-tools >= 22.0（Platform.MinToolsRev=22），故使用 setup-android@v4。
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
         with:
-          packages: 'platform-tools platforms;android-37 build-tools;37.0.0'
+          packages: 'platform-tools platforms;android-37.0 build-tools;37.0.0'
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
