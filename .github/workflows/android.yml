@@ -1,12 +1,9 @@
 name: Android CI
 
 on:
+  # 只在推送 v* 标签时构建并发布到 LSPosed 模块仓库；普通分支推送、PR 不触发
   push:
-    branches: [ main ]
     tags: [ 'v*' ]
-  pull_request:
-    branches: [ main ]
-  workflow_dispatch:
 
 concurrency:
   group: android-${{ github.ref }}
