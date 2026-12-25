@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">TG WS Gate</string>
+    <string name="app_description">No tg-ws-proxy needed: embeds a local MTProto proxy inside Telegram and relays traffic to Telegram servers over Cloudflare WebSocket. Supports the open-source Telegram build (xiaobaiweinuli/Telegram, package org.telegram.messenger); adds a “TG WS Gate” entry in Telegram Settings to configure domains and the proxy switch.</string>
+</resources>

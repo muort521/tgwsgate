@@ -1,0 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 蓝色渐变圆底 -->
+    <path android:pathData="M54,54 m-34,0 a34,34 0 1,0 68,0 a34,34 0 1,0 -68,0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="24"
+                android:startY="84"
+                android:endX="86"
+                android:endY="22"
+                android:startColor="#FF5D7BF8"
+                android:endColor="#FF2CB2F7" />
+        </aapt:attr>
+    </path>
+
+    <!-- 白色纸飞机 -->
+    <path
+        android:pathData="M74.5,34.4 L34.4,54.9 L48.2,60.2 L52.7,70.5 L57.6,61.1 Z"
+        android:fillColor="#FFFFFFFF" />
+
+    <!-- 左下方火焰拖尾 -->
+    <path
+        android:pathData="M37,63 C41,60.5 46,63.5 45.5,68.5 C45,73 41,76.5 36,77.5 L38,72.5 L34,72 C35,69 35.8,66 37,63 Z"
+        android:fillColor="#FFFFFFFF" />
+</vector>

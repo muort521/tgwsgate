@@ -1,0 +1,1 @@
+免装 tg-ws-proxy：在 Telegram 进程内嵌本地 MTProto 代理，经 Cloudflare WebSocket 将流量转发到 Telegram 服务器；内置 Flowseal/tg-ws-proxy 域名池，适配开源版 Telegram（xiaobaiweinuli/Telegram），Telegram 设置内提供「TG WS Gate」入口可配置域名并自动切换。

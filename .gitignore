@@ -1,0 +1,52 @@
+# ---- Gradle / Android 构建产物 ----
+.gradle/
+build/
+**/build/
+!gradle/wrapper/gradle-wrapper.jar
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.aidl
+*.hprof
+*.ipa
+
+# ---- 签名与密钥（切勿提交）----
+keystore.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*.cer
+*.pfx
+
+# ---- IDE ----
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+
+# ---- Kotlin ----
+.kotlin/
+
+# ---- LSPosed 模块仓库本地工作副本（单独推送，不进源码仓库）----
+xposed-repo-io.github.muort521.tgwsgate/
+
+# ---- 日志与临时文件 ----
+UPDATE_LOG.local.md
+dist/
+*.log
+*.tmp
+*.bak
+*.orig
+*.rej
+.DS_Store
+Thumbs.db
