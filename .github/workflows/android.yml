@@ -33,21 +33,23 @@ jobs:
       MODULE_REPO: Xposed-Modules-Repo/io.github.muort521.tgwsgate
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
 
+      # android-37 平台要求 cmdline-tools >= 22.0（Platform.MinToolsRev=22），
+      # setup-android@v3 自带的 16.0 无法安装该平台，必须用 v4。
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
         with:
           packages: 'platform-tools platforms;android-37 build-tools;37.0.0'
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Resolve module version
         id: ver
@@ -85,7 +87,7 @@ jobs:
           ls -l dist
 
       - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: TgWsGate-${{ steps.ver.outputs.code }}-${{ steps.ver.outputs.name }}-${{ github.sha }}
           path: dist/*.apk
@@ -96,7 +98,7 @@ jobs:
       #   Tag = <versionCode>-<versionName>，Title = <versionName>，资产 = <package>-<versionName>.apk
       - name: Publish to LSPosed module repo
         if: startsWith(github.ref, 'refs/tags/v') && env.KEYSTORE_B64 != '' && env.LSPOSED_TOKEN != ''
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           token: ${{ secrets.LSPOSED_REPO_TOKEN }}
           repository: Xposed-Modules-Repo/io.github.muort521.tgwsgate
